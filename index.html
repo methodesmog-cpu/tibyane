@@ -54,7 +54,7 @@
   .logo3d{perspective:700px;display:inline-block;flex-shrink:0}
   .logo3d-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3d 9s linear infinite}
   .logo3d-inner svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:visible;filter:drop-shadow(0 5px 8px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(201,162,39,.25))}
-  .logo3d.sm{width:62px;height:62px}
+  .logo3d.sm{width:66px;height:66px}
   .logo3d:hover .logo3d-inner{animation-duration:2.5s}
   @keyframes spin3d{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 
@@ -63,14 +63,14 @@
     position:sticky;top:0;z-index:100;
     background:linear-gradient(90deg,var(--primary),var(--primary-light));
     color:#fff;padding:8px 24px 6px;
-    display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:". brand actions" "nav nav nav";
+    display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"logo brand actions" "nav nav nav";
     align-items:center;column-gap:16px;row-gap:4px;
     box-shadow:0 2px 12px rgba(0,0,0,.2);
     border-bottom:3px solid var(--accent);
   }
   .brand{grid-area:brand;justify-self:center;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;cursor:pointer}
   .brand-text{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15}
-  .brand-text strong{font-family:'Aref Ruqaa','Reem Kufi','Amiri',serif;font-weight:700;font-size:3.1rem;line-height:1.1;letter-spacing:0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28),0 0 24px rgba(201,162,39,.65)}
+  .brand-text strong{font-family:'Aref Ruqaa','Reem Kufi','Amiri',serif;font-weight:700;font-size:4.6rem;line-height:1.1;letter-spacing:0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28),0 0 24px rgba(201,162,39,.65)}
   .brand-text small{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.3px}
   nav{grid-area:nav;justify-self:center;display:flex;gap:6px}
   nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 16px;border-radius:30px;transition:.2s;display:flex;align-items:center;gap:7px}
@@ -479,6 +479,22 @@
   .surah-item .listen-ic{margin-inline-start:0}
   @media(max-width:480px){.surah-item{flex-wrap:wrap}.ayah-day p{font-size:1.3rem}}
   @media(prefers-reduced-motion:reduce){.pb-icon,.ayah-day::after,.page.fx *{animation:none!important}}
+  /* شعار على الجنب + شريط الآية */
+  .logo-side{grid-area:logo;justify-self:start;display:flex;cursor:pointer}
+  .vs-group{display:flex;flex-shrink:0}
+  .verse-strip{position:relative;overflow:hidden;width:270px;max-height:34px;margin-top:3px;padding:3px 0;direction:ltr;
+    border:1px solid rgba(201,162,39,.6);border-radius:30px;background:rgba(0,0,0,.2);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    transition:max-height .3s,opacity .3s,margin .3s,padding .3s,border-width .3s}
+  .vs-track{display:flex;width:max-content;animation:vsMove 13s linear infinite}
+  .vs-group span{direction:rtl;white-space:nowrap;font-family:'Amiri Quran','Amiri',serif;font-size:1rem;color:var(--accent);padding:0 14px;display:flex;align-items:center;gap:14px}
+  .vs-group span::after{content:'';width:6px;height:6px;background:var(--accent);transform:rotate(45deg);flex-shrink:0}
+  @keyframes vsMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  header .brand-text strong,header .logo3d.sm{transition:font-size .3s,width .3s,height .3s}
+  header.compact .brand-text strong{font-size:2.6rem}
+  header.compact .logo3d.sm{width:46px;height:46px}
+  header.compact .verse-strip{max-height:0;opacity:0;margin:0;padding:0;border-width:0}
+  @media(prefers-reduced-motion:reduce){.vs-track{animation:none}}
   /* ===== Responsive ===== */
   @media(max-width:860px){
     .hero-inner{grid-template-columns:1fr;text-align:center;padding:34px 20px}
@@ -488,23 +504,25 @@
     .hero h1{font-size:2.1rem}
   }
   @media(max-width:1000px){
-    header{grid-template-areas:". brand actions";row-gap:0;padding:8px 14px}
+    header{grid-template-areas:"logo brand actions";row-gap:0;padding:8px 14px}
     nav{display:none}
     .menu-btn{display:flex}
-    .brand-text strong{font-size:2.5rem}
-    .logo3d.sm{width:54px;height:54px}
+    .brand-text strong{font-size:3.7rem}
+    .logo3d.sm{width:56px;height:56px}
+    .verse-strip{width:230px}
   }
   @media(max-width:600px){
-    header{grid-template-columns:auto 1fr auto auto;grid-template-areas:"menu brand set theme";column-gap:6px;padding:6px 10px}
+    header{grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"menu logo brand set theme";column-gap:6px;padding:6px 10px}
     .header-actions{display:contents}
     .header-actions .menu-btn{grid-area:menu}
     .header-actions .icon-btn:nth-child(1){grid-area:set}
     .header-actions .icon-btn:nth-child(2){grid-area:theme}
     .icon-btn{width:36px;height:36px}
     .brand{gap:8px}
-    .brand-text strong{font-size:2.15rem}
-    .brand-text small{display:none}
-    .logo3d.sm{width:42px;height:42px}
+    .brand-text strong{font-size:3rem}
+    .verse-strip{width:150px}
+    .logo3d.sm{width:40px;height:40px}
+    header.compact .brand-text strong{font-size:2.1rem}
   }
   @media(max-width:480px){
     .grid{grid-template-columns:1fr}
@@ -569,15 +587,17 @@
 
 <!-- ===== Header ===== -->
 <header>
-  <div class="brand" onclick="navigate('home')">
+  <div class="logo-side" onclick="navigate('home')" title="تبيان">
     <div class="logo3d sm">
       <div class="logo3d-inner">
         <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1F4E3D"/><path d="M32 5 59 32 32 59 5 32Z" fill="#C9A227"/><path d="M32 12 52 32 32 52 12 32Z" fill="#1F4E3D"/><circle cx="32" cy="32" r="13" fill="#FAF9F6"/><path d="M21 25q5-3 11 1 6-4 11-1v15q-5-3-11 1-6-4-11-1z" fill="#1F4E3D"/><path d="M32 26v14" stroke="#C9A227" stroke-width="1.8"/></svg>
       </div>
     </div>
+  </div>
+  <div class="brand" onclick="navigate('home')">
     <div class="brand-text">
       <strong>تبيان</strong>
-      <small>القرآن الكريم · مسموع ومقروء</small>
+      <div class="verse-strip" aria-label="وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا"><div class="vs-track"><div class="vs-group"><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span></div><div class="vs-group" aria-hidden="true"><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span></div></div></div>
     </div>
   </div>
   <nav id="desktopNav">
@@ -1703,6 +1723,13 @@ window.addEventListener('scroll', ()=>{
   const h = document.documentElement.scrollHeight - innerHeight;
   p.style.width = (h>0 ? Math.min(100, scrollY/h*100) : 0) + '%';
 }, {passive:true});
+(function(){
+  const h = document.querySelector('header');
+  addEventListener('scroll', ()=>{
+    const y = scrollY;
+    if(y>90) h.classList.add('compact'); else if(y<12) h.classList.remove('compact');
+  }, {passive:true});
+})();
 window.addEventListener('scroll', ()=> $('toTop').classList.toggle('show', window.scrollY>500), {passive:true});
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){ closeSettings(); closeMobileNav(); }
