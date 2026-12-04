@@ -300,7 +300,18 @@
 
   /* ===== Footer ===== */
   footer{background:var(--primary) var(--pattern);color:#fff;text-align:center;padding:26px 20px 22px;font-size:.88rem;margin-top:40px;border-top:3px solid var(--accent)}
-  footer .f-brand{font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;font-size:2.2rem;color:var(--accent);margin-bottom:4px}
+  footer .f-brand{
+    display:inline-block;position:relative;perspective:800px;
+    font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;font-size:2.5rem;
+    color:var(--accent);margin:0 auto 8px;
+    text-shadow:0 2px 0 #8d6c12,0 5px 0 rgba(0,0,0,.22),0 10px 18px rgba(0,0,0,.3);
+    transform-style:preserve-3d;animation:footerTibyan3D 7s ease-in-out infinite;
+}
+@keyframes footerTibyan3D{
+  0%,100%{transform:rotateY(-18deg) rotateX(5deg) translateY(0)}
+  50%{transform:rotateY(342deg) rotateX(-5deg) translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){footer .f-brand{animation:none;transform:rotateY(-12deg)}}
   footer .f-dev{margin:8px 0;font-weight:600}
   footer a{color:var(--accent);text-decoration:none}
 
@@ -531,12 +542,135 @@
     .dua-header{padding:14px}
     .audio-player audio{display:none}
   }
+
+  /* ===== الأقسام الجديدة: الأحاديث / السبحة / التجويد / المشاهير ===== */
+  .hd-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+  .hd-book{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border-radius:16px;border:1.5px solid var(--border);background:var(--card) var(--pattern-soft);color:var(--text);cursor:pointer;transition:.25s}
+  .hd-book b{font-family:'Amiri',serif;font-size:1.2rem}
+  .hd-book small{font-size:.75rem;opacity:.7}
+  .hd-book:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .hd-book.active{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-color:var(--accent);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .hd-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);border-inline-start:5px solid var(--accent)}
+  .hd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .hd-num{font-size:.8rem;font-weight:700;color:var(--accent)}
+  .hd-card .copy-btn{position:static;flex-shrink:0}
+  .hd-text{font-family:'Amiri',serif;font-size:1.3rem;line-height:2.15}
+  .hd-grades{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hd-grades span{font-size:.75rem;padding:2px 10px;border-radius:20px;border:1px solid var(--border);background:var(--bg)}
+  .hd-grades span.ok{border-color:#2e8b57}.hd-grades span.weak{border-color:#c0562f}
+  .hd-pager{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .hd-pager button:disabled{opacity:.4;cursor:default}
+  .hd-jump{width:130px;padding:11px 16px;border-radius:30px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
+  .note{font-size:.85rem;color:var(--text-muted);text-align:center;margin-bottom:16px}
+
+  .sb-wrap{max-width:520px;margin:0 auto;text-align:center;border-radius:30px;padding:24px 18px;color:#fff;border:2px solid var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.25);
+    background:var(--pattern),radial-gradient(circle at 50% 38%,rgba(201,162,39,.28),transparent 60%),linear-gradient(160deg,#08231A,var(--primary))}
+  .sb-dhikrs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+  .sb-chip{padding:6px 14px;border-radius:30px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-family:'Amiri',serif;font-size:1.05rem}
+  .sb-chip.active{background:var(--accent);color:#1b2a1f;border-color:var(--accent);font-weight:700}
+  .sb-current{font-family:'Amiri',serif;font-size:1.6rem;line-height:1.9;min-height:3.8rem;display:flex;align-items:center;justify-content:center}
+  .sb-ring{position:relative;width:min(340px,100%);aspect-ratio:1;margin:8px auto}
+  .sb-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .sb-bead{fill:url(#beadOff);transition:fill .2s}
+  .sb-bead.on{fill:url(#gold);filter:drop-shadow(0 0 5px rgba(247,222,134,.9))}
+  .sb-tap{position:absolute;inset:17%;border-radius:50%;border:4px solid var(--accent);cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 28%,var(--primary-light),#08231A 78%);box-shadow:inset 0 0 30px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.4);transition:transform .08s;user-select:none;touch-action:manipulation}
+  .sb-tap:active,.sb-tap.hit{transform:scale(.95)}
+  .sb-tap b{font-size:3.6rem;line-height:1.1;font-family:'Amiri',serif}
+  .sb-tap small{opacity:.8;font-size:.82rem}
+  .sb-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .sb-stats{display:flex;justify-content:center;gap:28px;margin-top:16px}
+  .sb-stats b{display:block;font-size:1.5rem;color:var(--accent);font-family:'Amiri',serif}
+
+  .tj-body{padding:6px 22px 20px;display:flex;flex-direction:column;gap:12px}
+  .tj-rule{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+  .tj-rule h4{color:var(--accent);margin-bottom:4px}
+  .tj-rule .ex{font-family:'Amiri Quran','Amiri',serif;font-size:1.35rem;line-height:2.2;color:var(--primary);margin-top:4px}
+  [data-theme="dark"] .tj-rule .ex{color:var(--text)}
+
+  /* ===== لمسات جمالية ===== */
+  .hero-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hero-dust i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#F7DE86;box-shadow:0 0 10px 3px rgba(247,222,134,.6);opacity:0;animation:rise linear infinite}
+  @keyframes rise{15%{opacity:.8}85%{opacity:.35}100%{transform:translateY(-460px);opacity:0}}
+  .hero h1 em{background:linear-gradient(100deg,var(--accent) 35%,#fff3c4 50%,var(--accent) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldText 5s linear infinite}
+  @keyframes goldText{from{background-position:100% 0}to{background-position:-150% 0}}
+  .card:hover .medal{transform:rotate(12deg) scale(1.08)}
+  .card .medal{transition:transform .3s}
+  .btn-hero,.btn-read{box-shadow:0 4px 12px rgba(0,0,0,.14)}
+  ::selection{background:var(--accent);color:#1b2a1f}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .mobile-nav{overflow-y:auto}
+  @media(max-width:1180px) and (min-width:1001px){nav a{padding:7px 9px;font-size:.85rem;gap:5px}}
+  @media(prefers-reduced-motion:reduce){.hero-dust{display:none}.hero h1 em{animation:none}}
+
+  /* ===== الأنبياء وقصص الأطفال ===== */
+  .st-title{display:flex;align-items:center;gap:12px;font-family:'Amiri',serif;font-size:1.35rem}
+  .st-title .surah-num{font-family:'Cairo',sans-serif}
+  .st-text{font-family:'Amiri',serif;font-size:1.25rem;line-height:2}
+  .st-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;color:var(--text-muted)}
+  .kid-card{--k:#e8a317;background:var(--card);border:2px solid var(--k);border-top-width:10px;border-radius:24px;padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .kid-card.k1{--k:#2a9d8f}.kid-card.k2{--k:#e76f51}.kid-card.k3{--k:#5a7bd8}
+  .kid-card h3{display:flex;align-items:center;gap:8px;font-size:1.25rem;margin-bottom:8px}
+  .kid-card h3 .ic{color:var(--k)}
+  .kid-lesson{margin:12px 0;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--k)}
+  .kid-card summary{cursor:pointer;font-weight:700;padding:4px 0}
+  .kid-card small{display:block;margin-top:8px;color:var(--text-muted)}
+  nav{flex-wrap:wrap;justify-content:center}
+
+  /* ===== تبيان ↔ البسملة : دوران ثلاثي الأبعاد ===== */
+  .brand-text .flip3d{display:grid;place-items:center;transform-style:preserve-3d;animation:flipName 10s cubic-bezier(.65,0,.35,1) infinite}
+  .brand{perspective:900px}
+  .flip3d .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;white-space:nowrap}
+  .flip3d .basmala{transform:rotateY(180deg);font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;font-size:2.1rem;line-height:2.2;padding:0 6px;color:#F7DE86;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px rgba(201,162,39,.75)}
+  header.compact .flip3d .basmala{font-size:1.5rem;line-height:1.9}
+  @keyframes flipName{0%,38%{transform:rotateY(0)}50%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+  @media(max-width:600px){.flip3d .basmala{font-size:1.15rem}header.compact .flip3d .basmala{font-size:.95rem}}
+  @media(max-width:380px){header{column-gap:3px;padding-inline:4px}.brand-text .flip3d .basmala,header.compact .flip3d .basmala{font-size:.78rem;padding:0}.brand-text strong{font-size:2.4rem}.verse-strip{width:120px}}
+  @media(prefers-reduced-motion:reduce){.brand-text .flip3d{animation:none}}
+  /* ===== Header layout after removing the two mini tickers ===== */
+  header{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:8px 18px 6px}
+  .header-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;width:100%;min-width:0}
+  .logo-side,.brand,.header-actions{flex:0 0 auto}
+  .brand{margin-inline:2px}
+  @media(max-width:1000px){.header-topline{gap:8px}}
+  @media(max-width:600px){.header-topline{gap:5px}.brand{margin-inline:auto}.header-actions{gap:4px}}
+
+  /* ===== لمسات إبداعية موحّدة لجميع صفحات تبيان ===== */
+  :root{--glow:rgba(201,162,39,.16)}
+  .page{min-height:48vh}
+  .page.active{animation:pageIn .42s cubic-bezier(.2,.7,.25,1) both}
+  .page-banner{isolation:isolate;overflow:hidden}
+  .page-banner::before{content:'۞';position:absolute;inset:auto auto -42px -18px;font-family:'Amiri',serif;font-size:12rem;line-height:1;color:rgba(255,255,255,.055);z-index:0;transform:rotate(-12deg);pointer-events:none}
+  .page-banner h2{text-shadow:0 3px 14px rgba(0,0,0,.22)}
+  .page-banner .pb-icon{filter:drop-shadow(0 5px 9px rgba(0,0,0,.2));transition:transform .35s,filter .35s}
+  .page-banner:hover .pb-icon{transform:translateY(-3px) rotate(6deg);filter:drop-shadow(0 8px 14px rgba(201,162,39,.25))}
+  .section-title{position:relative;padding-bottom:9px}
+  .section-title::after{content:'';position:absolute;bottom:0;left:50%;width:54px;height:2px;max-width:none;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:translateX(-50%)}
+  .card,.surah-item,.track,.kid-card,.reciter-head,.hd-book,.tj-rule{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card{background-image:linear-gradient(145deg,rgba(255,255,255,.025),transparent 55%)}
+  .card:hover,.surah-item:hover,.track:hover,.hd-book:hover{box-shadow:0 12px 28px rgba(0,0,0,.11),0 0 0 1px var(--glow);transform:translateY(-4px)}
+  .kid-card{position:relative;overflow:hidden}
+  .kid-card::after{content:'✦';position:absolute;left:18px;top:12px;color:var(--k);opacity:.18;font-size:2rem;pointer-events:none}
+  .btn-hero,.btn-read,.retry,.chip,.icon-btn,.back-btn,.theme-btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+  .btn-hero:hover,.btn-read:hover,.retry:hover,.chip:hover,.icon-btn:hover,.back-btn:hover,.theme-btn:hover{transform:translateY(-2px)}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  input,select,textarea{accent-color:var(--accent)}
+  .toolbar{padding:12px;border:1px solid var(--border);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+  .count-note{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:6px 14px;margin-inline:auto;border-radius:30px;background:var(--glow)}
+  .count-note::before{content:'✧';color:var(--accent)}
+  .status{border:1px dashed var(--border);border-radius:18px;background:var(--card)}
+  footer{position:relative;overflow:hidden}
+  footer::before{content:'۞';position:absolute;top:-60px;right:4%;font-family:'Amiri',serif;font-size:12rem;color:rgba(255,255,255,.045);pointer-events:none}
+  @media(prefers-reduced-motion:reduce){.page.active{animation:none}.page-banner .pb-icon,.card,.surah-item,.track,.kid-card,.hd-book,.btn-hero,.btn-read{transition:none}}
+
 </style>
 </head>
 <body>
 
 <!-- ===== Icons sprite ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-beads" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="19" cy="13.5" r="2"/><circle cx="6" cy="7" r="2"/><circle cx="5" cy="13.5" r="2"/><circle cx="12" cy="16" r="2.2"/><path d="M12 18.5V23"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
   <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
@@ -587,6 +721,7 @@
 
 <!-- ===== Header ===== -->
 <header>
+  <div class="header-topline">
   <div class="logo-side" onclick="navigate('home')" title="تبيان">
     <div class="logo3d sm">
       <div class="logo3d-inner">
@@ -594,9 +729,13 @@
       </div>
     </div>
   </div>
+
   <div class="brand" onclick="navigate('home')">
     <div class="brand-text">
-      <strong>تبيان</strong>
+      <div class="flip3d" aria-label="تبيان — بسم الله الرحمن الرحيم">
+        <strong class="face">تبيان</strong>
+        <span class="face basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+      </div>
       <div class="verse-strip" aria-label="وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا"><div class="vs-track"><div class="vs-group"><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span></div><div class="vs-group" aria-hidden="true"><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span><span>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span></div></div></div>
     </div>
   </div>
@@ -605,14 +744,21 @@
     <a href="#" onclick="navigate('reciters');return false" data-nav="reciters"><svg class="ic"><use href="#i-headphones"/></svg>القراء</a>
     <a href="#" onclick="navigate('surahs');return false" data-nav="surahs"><svg class="ic"><use href="#i-book"/></svg>السور</a>
     <a href="#" onclick="navigate('listen');return false" data-nav="listen"><svg class="ic"><use href="#i-wave"/></svg>استمع</a>
+    <a href="#" onclick="navigate('hadith');return false" data-nav="hadith"><svg class="ic"><use href="#i-scroll"/></svg>الأحاديث</a>
+    <a href="#" onclick="navigate('sebha');return false" data-nav="sebha"><svg class="ic"><use href="#i-beads"/></svg>السبحة</a>
+    <a href="#" onclick="navigate('tajweed');return false" data-nav="tajweed"><svg class="ic"><use href="#i-layers"/></svg>التجويد</a>
+    <a href="#" onclick="navigate('prophets');return false" data-nav="prophets"><svg class="ic"><use href="#i-compass"/></svg>الأنبياء</a>
+    <a href="#" onclick="navigate('kids');return false" data-nav="kids"><svg class="ic"><use href="#i-heart"/></svg>قصص الأطفال</a>
     <a href="#" onclick="navigate('duas');return false" data-nav="duas"><svg class="ic"><use href="#i-sparkle"/></svg>الأدعية</a>
     <a href="#" onclick="navigate('developer');return false" data-nav="developer"><svg class="ic"><use href="#i-code"/></svg>المطور</a>
   </nav>
+
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleSettings()" title="الإعدادات" aria-label="الإعدادات"><svg class="ic"><use href="#i-settings"/></svg></button>
     <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي/النهاري" aria-label="تبديل المظهر"><svg class="ic" id="themeIcon"><use href="#i-moon"/></svg></button>
     <button class="icon-btn menu-btn" onclick="toggleMobileNav()" title="القائمة" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
+  </div><!-- /header-topline -->
 </header>
 
 <!-- ===== Ticker (يمين ← يسار) ===== -->
@@ -623,6 +769,7 @@
 <!-- ===== Home ===== -->
 <div class="page active" id="page-home">
   <section class="hero">
+    <div class="hero-dust" id="heroDust" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-text">
         <span class="badge"><svg class="ic"><use href="#i-star"/></svg> ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span>
@@ -711,6 +858,7 @@
   <div class="container">
     <div id="resumeBox"></div>
     <div class="ayah-day" id="ayahDay"></div>
+    <div class="arch-grid" id="famousHome"></div>
     <h2 class="section-title">اكتشف المزيد</h2>
     <div class="grid">
       <div class="card" onclick="navigate('reciters')">
@@ -727,6 +875,31 @@
         <div class="medal gold"><svg class="ic"><use href="#i-wave"/></svg></div>
         <h3>استمع</h3>
         <p>اختر القارئ والرواية (حفص / ورش) والسورة</p>
+      </div>
+      <div class="card" onclick="navigate('hadith')">
+        <div class="medal gold"><svg class="ic"><use href="#i-scroll"/></svg></div>
+        <h3>الأحاديث الشريفة</h3>
+        <p>الكتب الستة والموطأ والأربعون</p>
+      </div>
+      <div class="card" onclick="navigate('sebha')">
+        <div class="medal"><svg class="ic"><use href="#i-beads"/></svg></div>
+        <h3>السبحة الإلكترونية</h3>
+        <p>سبّح واذكر الله بعدّاد جميل</p>
+      </div>
+      <div class="card" onclick="navigate('tajweed')">
+        <div class="medal gold"><svg class="ic"><use href="#i-layers"/></svg></div>
+        <h3>أحكام التجويد</h3>
+        <p>تعلّم أحكام التلاوة بالأمثلة</p>
+      </div>
+      <div class="card" onclick="navigate('prophets')">
+        <div class="medal"><svg class="ic"><use href="#i-compass"/></svg></div>
+        <h3>الأنبياء والرسل</h3>
+        <p>25 نبياً ورسولاً ذكرهم القرآن</p>
+      </div>
+      <div class="card" onclick="navigate('kids')">
+        <div class="medal gold"><svg class="ic"><use href="#i-heart"/></svg></div>
+        <h3>قصص الأطفال</h3>
+        <p>قصص من القرآن والسنة مع العبرة</p>
       </div>
       <div class="card" onclick="navigate('duas')">
         <div class="medal"><svg class="ic"><use href="#i-sparkle"/></svg></div>
@@ -765,6 +938,10 @@
     </div>
     <div class="count-note" id="reciterCount"></div>
     <div id="recitersStatus"></div>
+    <div id="famousBlock">
+      <h2 class="section-title">مشاهير القراء</h2>
+      <div class="arch-grid" id="famousGrid"></div>
+    </div>
     <div id="pinnedBlock">
       <h2 class="section-title">قراء مختارون</h2>
       <div class="arch-grid" id="pinnedGrid"></div>
@@ -835,6 +1012,96 @@
       <div class="disc"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95" fill="none" stroke="url(#gold)" stroke-width="3"/><circle cx="100" cy="100" r="84" fill="none" stroke="#F3D676" stroke-opacity=".5" stroke-dasharray="3 7"/><g fill="none" stroke="url(#gold)" stroke-width="2.4"><rect x="46" y="46" width="108" height="108"/><rect x="46" y="46" width="108" height="108" transform="rotate(45 100 100)"/></g><circle cx="100" cy="100" r="27" fill="url(#gold)"/><path d="M88 91q6-3 12 1 6-4 12-1v18q-6-3-12 1-6-4-12-1z" fill="#1F4E3D"/></svg></div>
       <div class="ls-form" id="lsForm"></div>
     </div>
+  </div>
+</div>
+
+<!-- ===== الأحاديث الشريفة ===== -->
+<div class="page" id="page-hadith">
+  <div class="page-banner">
+    <div class="pb-icon"><svg class="ic"><use href="#i-scroll"/></svg></div>
+    <h2>الأحاديث الشريفة</h2>
+    <p>كتب السنة النبوية</p>
+  </div>
+  <div class="container reader-wrap">
+    <button class="back-btn" onclick="navigate('home')"><svg class="ic"><use href="#i-right"/></svg>العودة للرئيسية</button>
+    <div class="hd-books" id="hdBooks"></div>
+    <p class="note">ليس كل ما في كتب السنن والموطأ صحيحاً؛ راجع درجة الحديث أسفله، واسأل أهل العلم.</p>
+    <div class="toolbar">
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="hdSearch" placeholder="ابحث في الكتاب المختار…" aria-label="بحث في الأحاديث"></div>
+      <input type="number" min="1" class="hd-jump" id="hdJump" placeholder="رقم الحديث" aria-label="رقم الحديث">
+    </div>
+    <div class="count-note" id="hdCount"></div>
+    <div id="hdList"></div>
+    <div class="hd-pager" id="hdPager"></div>
+  </div>
+</div>
+
+<!-- ===== السبحة ===== -->
+<div class="page" id="page-sebha">
+  <div class="page-banner">
+    <div class="pb-icon"><svg class="ic"><use href="#i-beads"/></svg></div>
+    <h2>السبحة</h2>
+    <p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
+  </div>
+  <div class="container reader-wrap">
+    <button class="back-btn" onclick="navigate('home')"><svg class="ic"><use href="#i-right"/></svg>العودة للرئيسية</button>
+    <div class="sb-wrap">
+      <div class="sb-dhikrs" id="sbDhikrs"></div>
+      <div class="sb-current" id="sbText"></div>
+      <div class="sb-ring">
+        <svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="beadOff" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9DB8AC"/><stop offset="1" stop-color="#2C4A3E"/></radialGradient></defs><g id="sbBeads"></g></svg>
+        <button type="button" class="sb-tap" id="sbTap" aria-label="سبّح"><b id="sbCount">0</b><small id="sbOf"></small></button>
+      </div>
+      <div class="sb-row" id="sbTargets">
+        <span>الهدف:</span>
+        <button class="sb-chip" data-t="33">33</button><button class="sb-chip" data-t="100">100</button><button class="sb-chip" data-t="1000">1000</button><button class="sb-chip" data-t="0">مفتوح</button>
+      </div>
+      <div class="sb-row"><button class="sb-chip" id="sbUndo">تراجع</button><button class="sb-chip" id="sbReset">تصفير</button><button class="sb-chip" id="sbSound">الصوت</button></div>
+      <div class="sb-stats"><div><b id="sbRounds">0</b>الدورات</div><div><b id="sbTotal">0</b>مجموع تسبيحاتك</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== أحكام التجويد ===== -->
+<div class="page" id="page-tajweed">
+  <div class="page-banner">
+    <div class="pb-icon"><svg class="ic"><use href="#i-layers"/></svg></div>
+    <h2>أحكام التجويد</h2>
+    <p>على رواية حفص عن عاصم</p>
+  </div>
+  <div class="container reader-wrap">
+    <button class="back-btn" onclick="navigate('home')"><svg class="ic"><use href="#i-right"/></svg>العودة للرئيسية</button>
+    <p class="note">هذا ملخص للمبتدئين، والتلاوة الصحيحة تؤخذ بالتلقي عن معلّم متقن.</p>
+    <div class="dua-grid" id="tjList"></div>
+  </div>
+</div>
+
+<!-- ===== الأنبياء والرسل ===== -->
+<div class="page" id="page-prophets">
+  <div class="page-banner">
+    <div class="pb-icon"><svg class="ic"><use href="#i-compass"/></svg></div>
+    <h2>الأنبياء والرسل</h2>
+    <p>عليهم الصلاة والسلام</p>
+  </div>
+  <div class="container reader-wrap">
+    <button class="back-btn" onclick="navigate('home')"><svg class="ic"><use href="#i-right"/></svg>العودة للرئيسية</button>
+    <p class="note">نبذ مختصرة مستندة إلى القرآن الكريم، وفي السيرة النبوية تفاصيل مشهورة. وقد ذكر القرآن أن من الرسل من لم يقصصهم علينا (غافر: 78).</p>
+    <div class="toolbar"><div class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="prSearch" placeholder="ابحث عن نبي…" aria-label="بحث عن نبي" oninput="renderProphets()"></div></div>
+    <div id="prList"></div>
+  </div>
+</div>
+
+<!-- ===== قصص الأطفال ===== -->
+<div class="page" id="page-kids">
+  <div class="page-banner">
+    <div class="pb-icon"><svg class="ic"><use href="#i-heart"/></svg></div>
+    <h2>قصص الأطفال</h2>
+    <p>قصص نافعة بأسلوب مبسّط</p>
+  </div>
+  <div class="container reader-wrap">
+    <button class="back-btn" onclick="navigate('home')"><svg class="ic"><use href="#i-right"/></svg>العودة للرئيسية</button>
+    <p class="note">القصص مبسّطة للصغار بمعناها، وليست نص الآيات أو الأحاديث.</p>
+    <div id="kidsList"></div>
   </div>
 </div>
 
@@ -911,6 +1178,11 @@
   <a href="#" onclick="navigate('reciters');closeMobileNav();return false" data-nav="reciters"><svg class="ic"><use href="#i-headphones"/></svg>القراء</a>
   <a href="#" onclick="navigate('surahs');closeMobileNav();return false" data-nav="surahs"><svg class="ic"><use href="#i-book"/></svg>السور</a>
   <a href="#" onclick="navigate('listen');closeMobileNav();return false" data-nav="listen"><svg class="ic"><use href="#i-wave"/></svg>استمع</a>
+  <a href="#" onclick="navigate('hadith');closeMobileNav();return false" data-nav="hadith"><svg class="ic"><use href="#i-scroll"/></svg>الأحاديث</a>
+  <a href="#" onclick="navigate('sebha');closeMobileNav();return false" data-nav="sebha"><svg class="ic"><use href="#i-beads"/></svg>السبحة</a>
+  <a href="#" onclick="navigate('tajweed');closeMobileNav();return false" data-nav="tajweed"><svg class="ic"><use href="#i-layers"/></svg>التجويد</a>
+  <a href="#" onclick="navigate('prophets');closeMobileNav();return false" data-nav="prophets"><svg class="ic"><use href="#i-compass"/></svg>الأنبياء</a>
+  <a href="#" onclick="navigate('kids');closeMobileNav();return false" data-nav="kids"><svg class="ic"><use href="#i-heart"/></svg>قصص الأطفال</a>
   <a href="#" onclick="navigate('duas');closeMobileNav();return false" data-nav="duas"><svg class="ic"><use href="#i-sparkle"/></svg>الأدعية</a>
   <a href="#" onclick="navigate('developer');closeMobileNav();return false" data-nav="developer"><svg class="ic"><use href="#i-code"/></svg>المطور</a>
 </div>
@@ -1139,6 +1411,7 @@ function navigate(page){
   });
   window.scrollTo({top:0,behavior:'smooth'});
   closeSettings();
+  if(page==='hadith' && !hd.loaded) openBook(hd.book);
 }
 
 // ====== Reciters (واجهة mp3quran.net + قراء مختارون) ======
@@ -1161,12 +1434,13 @@ const FALLBACK_RECITERS = [
 // القراء المختارون: تُقرأ من reciters-config.js، وهذه نسخة احتياطية إن لم يُحمَّل الملف
 const DEFAULT_EXTRA = [
   {name:'عبد العزيز سحيم', aliases:['سحيم']},
-  {name:'ياسين الجزائري', aliases:['ياسين الجزائري']},
-  {name:'رشيد بلعالية', aliases:['بلعالية','بلعالي']},
-  {name:'محمد مقاتلي الإبراهيمي', aliases:['مقاتلي']},
-  {name:'سعيد دباح', aliases:['دباح','الدباح']},
-  {name:'إرشاد مربعي', aliases:['مربعي','مرباعي']},
-  {name:'عبد الكريم بن حسان', aliases:['بن حسان','عبد الكريم حسان']},
+  {name:'ياسين الجزائري', aliases:['ياسين الجزائري','ياسين','yassin al jazairi','yassen el djzairi'],
+   servers:[{name:'ورش عن نافع - مرتل',riwaya:'warsh',server:'https://media.way2quran.com/yassin-al-jazairi/warsh-an-nafi/',list:Array.from({length:114},(_,i)=>i+1)}]},
+  {name:'رشيد بالعايبة', aliases:['رشيد بالعايبة','رشيد بلعايبة','رشيد بلعالية','بلعايبة','بلعالية','بلعالي','rachid']},
+  {name:'محمد مقاتلي الإبراهيمي', aliases:['محمد مقاتلي الإبراهيمي','مقاتلي','محمد الإبراهيمي','muhammad muqatili al ibrahimi']},
+  {name:'سعيد دباح', aliases:['سعيد دباح','دباح','الدباح','said dabbah','said dabah']},
+  {name:'إرشاد مربعي', aliases:['إرشاد مربعي','مربعي','مرباعي','irshad morabaai']},
+  {name:'عبد الكريم بن حسان', aliases:['عبد الكريم بن حسان','بن حسان','عبد الكريم حسان','abdelkarim ben hassan']},
 ];
 const EXTRA = (Array.isArray(window.EXTRA_RECITERS) && window.EXTRA_RECITERS.length) ? window.EXTRA_RECITERS : DEFAULT_EXTRA;
 
@@ -1212,7 +1486,7 @@ function composeReciters(api){
 }
 
 function refreshAll(){
-  renderReciters(); fillListen(); renderResume();
+  renderReciters(); renderFamous(); fillListen(); renderResume();
   const st = $('statReciters'); if(st) st.textContent = reciters.length + '+';
 }
 
@@ -1287,6 +1561,7 @@ function renderReciters(){
   $('pinnedBlock').style.display = pl.length ? '' : 'none';
   $('pinnedGrid').innerHTML = pl.map(archCard).join('');
   $('recitersGrid').innerHTML = rl.map(card).join('') || (pl.length ? '' : '<div class="status">لا توجد نتائج مطابقة.</div>');
+  renderFamous();
   syncNow();
 }
 function setRwFilter(f){
@@ -1300,7 +1575,7 @@ function ripple(el,e){
   sp.style.left=((e.clientX||r.left+r.width/2)-r.left-d/2)+'px'; sp.style.top=((e.clientY||r.top+r.height/2)-r.top-d/2)+'px';
   el.appendChild(sp); setTimeout(()=>sp.remove(),700);
 }
-['recitersGrid','pinnedGrid'].forEach(id=>{
+['recitersGrid','pinnedGrid','famousGrid','famousHome'].forEach(id=>{
   $(id).addEventListener('click', e=>{
     const p = e.target.closest('[data-play]');
     if(p){ e.stopPropagation(); quickPlay(+p.dataset.play); return; }
@@ -1558,6 +1833,25 @@ function renderSurahs(){
 
 // ====== Reader ======
 const surahCache = {};
+// النص من الملف المحلي quran-data.js أولاً (يُحمَّل عند الحاجة)، ثم من الإنترنت احتياطاً
+let quranFile = null;
+function loadQuranFile(){
+  if(window.QURAN) return Promise.resolve();
+  return quranFile || (quranFile = new Promise((ok,fail)=>{
+    const el = document.createElement('script');
+    el.src = 'quran-data.js';
+    el.onload = ()=> window.QURAN ? ok() : fail();
+    el.onerror = fail;
+    document.head.appendChild(el);
+  }).catch(e=>{ quranFile = null; throw e; }));
+}
+async function getAyahs(num){
+  try{ await loadQuranFile(); return window.QURAN[num-1]; }catch(e){}
+  const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+  if(!res.ok) throw new Error('bad');
+  return (await res.json()).data.ayahs.map((a,i)=>
+    (i===0 && num!==1 && /^بِ?[\u0650\u0651]*سْمِ/.test(a.text)) ? a.text.split(' ').slice(4).join(' ') : a.text);
+}
 async function readSurah(num){
   navigate('reader');
   const s = surahs.find(x=>x.num===num);
@@ -1565,13 +1859,8 @@ async function readSurah(num){
   $('readerNav').innerHTML = '';
   $('readerBody').innerHTML = '<div class="status"><div class="spinner"></div>جاري تحميل السورة…</div>';
   try{
-    if(!surahCache[num]){
-      const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
-      if(!res.ok) throw new Error('bad');
-      surahCache[num] = (await res.json()).data.ayahs.map(a=>a.text);
-    }
+    if(!surahCache[num]) surahCache[num] = await getAyahs(num);
     const ayahs = surahCache[num].slice();
-    if(num!==1 && ayahs[0].startsWith('بِسْمِ')) ayahs[0] = ayahs[0].split(' ').slice(4).join(' ');
     const body = ayahs.map((t,i)=> t ? `<span class="ayah">${t} <span class="ayah-num">${arDigits(i+1)}</span></span>` : '').join(' ');
     $('readerBody').innerHTML = `
       <div class="surah-banner"><h2>سورة ${s.name}</h2><p>${s.type} — ${s.verses} آية — رقمها ${s.num}</p><div class="orn"><i></i></div></div>
@@ -1616,6 +1905,333 @@ async function copyDua(ci, ii, btn){
   btn.innerHTML = ic('check');
   btn.style.color = 'var(--accent)';
   setTimeout(()=>{ btn.innerHTML = ic('copy'); btn.style.color=''; }, 1400);
+}
+
+// ====== مشاهير القراء ======
+const FAMOUS = Array.isArray(window.FAMOUS_RECITERS) ? window.FAMOUS_RECITERS : [];
+function famousList(){
+  const squash = s => norm(s).replace(/ /g,'');
+  const out = [];
+  FAMOUS.forEach(f=>{
+    const keys = (f.aliases && f.aliases.length ? f.aliases : [f.name]).map(squash);
+    const r = reciters.find(x=>!x.pinned && x.moshaf.length && !out.includes(x) && keys.some(k=>squash(x.name).includes(k)));
+    if(r) out.push(r);
+  });
+  return out;
+}
+function renderFamous(){
+  const all = famousList(), q = norm($('reciterSearch').value);
+  const list = all.filter(r=>matchR(r,q));
+  $('famousGrid').innerHTML = list.map(archCard).join('');
+  $('famousBlock').style.display = list.length ? '' : 'none';
+  $('famousHome').innerHTML = all.slice(0,8).map(archCard).join('');
+  syncNow();
+}
+
+// ====== الأحاديث (المصدر: fawazahmed0/hadith-api) ======
+const HD_BOOKS = [
+  ['nawawi','الأربعون النووية'],['qudsi','الأحاديث القدسية'],['bukhari','صحيح البخاري'],['muslim','صحيح مسلم'],
+  ['abudawud','سنن أبي داود'],['tirmidhi','جامع الترمذي'],['nasai','سنن النسائي'],['ibnmajah','سنن ابن ماجه'],['malik','موطأ مالك']
+];
+const HD_PER = 15;
+const hdCache = {};
+let hd = {book:'nawawi', page:0, q:'', loaded:false};
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hdNorm = s => norm(s.replace(/[ؐ-ؚۖ-ۭ‌-‏"'«»،,.:؛؟!()\[\]{}-]/g,''));
+const GRADERS = {'Al-Albani':'الألباني','Shuaib Al Arnaut':'شعيب الأرناؤوط','Zubair Ali Zai':'زبير علي زئي','Ahmad Muhammad Shakir':'أحمد شاكر','Muhammad Muhyi Al-Din Abdul Hamid':'محيي الدين عبد الحميد','Muhammad Fouad Abd al-Baqi':'محمد فؤاد عبد الباقي','Bashar Awad Maarouf':'بشار عواد معروف','Abu Ghuddah':'أبو غدة','Salim al-Hilali':'سليم الهلالي'};
+const GRADE_WORDS = {sahih:'صحيح',daif:'ضعيف',hasan:'حسن',isnaad:'إسناده',isnad:'إسناده',lighairihi:'لغيره',mauquf:'موقوف',maqtu:'مقطوع',maudu:'موضوع',munkar:'منكر',shadh:'شاذ',jiddan:'جداً',mursal:'مرسل',marfu:'مرفوع',muquf:'موقوف',mawdu:'موضوع',mukhtasar:'مختصراً',sanad:'إسناده',mutawatir:'متواتر',hadith:'حديث',after:'بعد'};
+function gradeAr(g){
+  if(/^sahih\s*-?\s*agreed upon$/i.test(g)) return 'صحيح متفق عليه';
+  const t = g.replace(/^Very Daif$/i,'Daif Jiddan')
+    .replace(/Sahih Bukhari/g,'صحيح البخاري').replace(/Sahih Muslim/g,'صحيح مسلم')
+    .replace(/[A-Za-z']+/g, w=>GRADE_WORDS[w.toLowerCase().replace(/'/g,'')] || w);
+  return /[A-Za-z]/.test(t) ? g : t.replace(/-/g,' ');   // ما لا نعرف ترجمته يبقى كما ورد
+}
+function initHadith(){
+  $('hdBooks').innerHTML = HD_BOOKS.map(([k,n])=>`<button class="hd-book" data-b="${k}"><b>${n}</b><small></small></button>`).join('');
+  $('hdBooks').addEventListener('click', e=>{ const b = e.target.closest('[data-b]'); if(b) openBook(b.dataset.b); });
+  let t; $('hdSearch').addEventListener('input', e=>{ clearTimeout(t); t = setTimeout(()=>{ hd.q = hdNorm(e.target.value); hd.page = 0; renderHadith(); },300); });
+  $('hdJump').addEventListener('change', e=>{
+    const n = +e.target.value, list = hdCache[hd.book]; if(!n || !list) return;
+    const i = list.findIndex(h=>h.n===n);
+    if(i<0){ toast('لا يوجد حديث بهذا الرقم في هذا الكتاب'); return; }
+    $('hdSearch').value = ''; hd.q = ''; hd.page = Math.floor(i/HD_PER); renderHadith();
+    const el = $('hdList').children[i%HD_PER]; if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('hdList').addEventListener('click', async e=>{
+    const b = e.target.closest('[data-copy]'); if(!b) return;
+    const h = hdCache[hd.book].find(x=>x.n===+b.dataset.copy);
+    const name = HD_BOOKS.find(x=>x[0]===hd.book)[1];
+    try{ await navigator.clipboard.writeText(`${h.t}\n— ${name}، رقم ${h.n}`); toast('تم نسخ الحديث'); }catch(err){ toast('تعذر النسخ'); }
+  });
+}
+async function openBook(key){
+  hd = {book:key, page:0, q:'', loaded:true};
+  $('hdSearch').value = ''; $('hdJump').value = '';
+  document.querySelectorAll('.hd-book').forEach(b=>b.classList.toggle('active', b.dataset.b===key));
+  if(hdCache[key]){ renderHadith(); return; }
+  $('hdCount').textContent = ''; $('hdPager').innerHTML = '';
+  $('hdList').innerHTML = '<div class="status"><div class="spinner"></div>جاري تحميل الكتاب… (الكتب الكبيرة تحتاج بضع ثوانٍ)</div>';
+  const urls = [
+    `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-${key}.min.json`,
+    `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-${key}.min.json`
+  ];
+  for(const u of urls){
+    try{
+      const res = await fetch(u); if(!res.ok) continue;
+      const j = await res.json();
+      hdCache[key] = j.hadiths.filter(h=>h.text && h.text.trim()).map(h=>({n:h.hadithnumber, t:h.text.trim(), g:h.grades||[]}));
+      if(hd.book===key) renderHadith();
+      return;
+    }catch(e){}
+  }
+  if(hd.book===key) $('hdList').innerHTML = `<div class="status">تعذر تحميل الكتاب. تأكد من اتصالك بالإنترنت.<br><button class="retry" onclick="openBook('${key}')">إعادة المحاولة</button></div>`;
+}
+function renderHadith(){
+  const all = hdCache[hd.book]; if(!all) return;
+  const list = hd.q ? all.filter(h=>(h.s || (h.s = hdNorm(h.t))).includes(hd.q)) : all;
+  const pages = Math.max(1, Math.ceil(list.length/HD_PER));
+  hd.page = Math.min(Math.max(0,hd.page), pages-1);
+  document.querySelector(`.hd-book[data-b="${hd.book}"] small`).textContent = all.length + ' حديثاً';
+  $('hdCount').textContent = hd.q ? `${list.length} نتيجة` : `${all.length} حديثاً`;
+  $('hdList').innerHTML = list.slice(hd.page*HD_PER, (hd.page+1)*HD_PER).map(h=>`
+    <article class="hd-card">
+      <div class="hd-head"><span class="hd-num">حديث رقم ${h.n}</span><button class="copy-btn" data-copy="${h.n}" aria-label="نسخ الحديث" title="نسخ">${ic('copy')}</button></div>
+      <p class="hd-text">${esc(h.t)}</p>
+      ${h.g.length ? `<div class="hd-grades">${h.g.map(g=>`<span class="${/daif|maudu|munkar|shadh/i.test(g.grade)?'weak':'ok'}">${esc(GRADERS[g.name]||g.name)}: <b>${esc(gradeAr(g.grade))}</b></span>`).join('')}</div>` : ''}
+    </article>`).join('') || '<div class="status">لا توجد نتائج مطابقة.</div>';
+  $('hdPager').innerHTML = pages>1 ? `
+    <button class="btn-read" ${hd.page===0?'disabled':''} onclick="hdGo(-1)">${ic('right')}السابق</button>
+    <span>صفحة ${hd.page+1} من ${pages}</span>
+    <button class="btn-read" ${hd.page===pages-1?'disabled':''} onclick="hdGo(1)">التالي${ic('left')}</button>` : '';
+}
+function hdGo(d){ hd.page += d; renderHadith(); $('hdCount').scrollIntoView({behavior:'smooth'}); }
+
+// ====== السبحة ======
+const DHIKRS = [
+  ['سبحان الله','سُبْحَانَ اللَّهِ'],['الحمد لله','الْحَمْدُ لِلَّهِ'],['الله أكبر','اللَّهُ أَكْبَرُ'],['التهليل','لَا إِلَهَ إِلَّا اللَّهُ'],
+  ['الاستغفار','أَسْتَغْفِرُ اللَّهَ'],['الصلاة على النبي','اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ'],['الحوقلة','لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'],['التسبيح والتحميد','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ']
+];
+let sb = {d:0, count:0, target:33, total:0, sound:false};
+let audioCtx = null;
+function initSebha(){
+  try{ Object.assign(sb, JSON.parse(store.get('q_sebha')||'{}')); }catch(e){}
+  if(!DHIKRS[sb.d]) sb.d = 0;
+  $('sbDhikrs').innerHTML = DHIKRS.map((x,i)=>`<button class="sb-chip" data-d="${i}">${x[0]}</button>`).join('');
+  $('sbBeads').innerHTML = Array.from({length:33},(_,i)=>{
+    const a = (i/33)*2*Math.PI - Math.PI/2;
+    return `<circle class="sb-bead" cx="${(150+136*Math.cos(a)).toFixed(1)}" cy="${(150+136*Math.sin(a)).toFixed(1)}" r="11.5"/>`;
+  }).join('');
+  $('sbDhikrs').addEventListener('click', e=>{ const b = e.target.closest('[data-d]'); if(b){ sb.d = +b.dataset.d; sb.count = 0; drawSebha(); } });
+  $('sbTargets').addEventListener('click', e=>{ const b = e.target.closest('[data-t]'); if(b){ sb.target = +b.dataset.t; sb.count = 0; drawSebha(); } });
+  $('sbTap').addEventListener('click', tasbih);
+  $('sbUndo').onclick = ()=>{ if(sb.count>0){ sb.count--; sb.total = Math.max(0,sb.total-1); drawSebha(); } };
+  $('sbReset').onclick = ()=>{ sb.count = 0; drawSebha(); };
+  $('sbSound').onclick = ()=>{ sb.sound = !sb.sound; drawSebha(); };
+  document.addEventListener('keydown', e=>{
+    if(currentPage!=='sebha' || e.code!=='Space' || e.repeat || e.target.closest('button,input,select')) return;
+    e.preventDefault(); tasbih();
+  });
+  drawSebha();
+}
+function tasbih(){
+  sb.count++; sb.total++;
+  const done = sb.target && sb.count % sb.target === 0;
+  if(navigator.vibrate) navigator.vibrate(done ? [90,60,90] : 25);
+  if(sb.sound) click(done ? 880 : 520);
+  if(done) toast('أتممت الهدف، تقبّل الله منك');
+  drawSebha();
+}
+function click(freq){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+    o.frequency.value = freq; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.09);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+.1);
+  }catch(e){}
+}
+function drawSebha(){
+  const inRound = sb.count ? (sb.count-1)%33 + 1 : 0;
+  document.querySelectorAll('.sb-bead').forEach((b,i)=>b.classList.toggle('on', i<inRound));
+  $('sbText').textContent = DHIKRS[sb.d][1];
+  $('sbCount').textContent = sb.count;
+  $('sbOf').textContent = sb.target ? 'من ' + sb.target : 'اضغط للتسبيح';
+  $('sbRounds').textContent = sb.target ? Math.floor(sb.count/sb.target) : 0;
+  $('sbTotal').textContent = sb.total;
+  document.querySelectorAll('[data-d]').forEach(b=>b.classList.toggle('active', +b.dataset.d===sb.d));
+  document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('active', +b.dataset.t===sb.target));
+  $('sbSound').classList.toggle('active', sb.sound);
+  $('sbSound').textContent = sb.sound ? 'الصوت: مفعّل' : 'الصوت: متوقف';
+  store.set('q_sebha', JSON.stringify(sb));
+}
+
+// ====== أحكام التجويد ======
+const TAJWEED = [
+  ['الاستعاذة والبسملة','book',[
+    ['الاستعاذة','تُستحب عند بدء التلاوة.','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ'],
+    ['البسملة','يؤتى بها في أول كل سورة عدا سورة التوبة.','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ']]],
+  ['النون الساكنة والتنوين','sparkle',[
+    ['الإظهار الحلقي','تُنطق النون واضحة من غير غنة زائدة قبل: ء، هـ، ع، ح، غ، خ.','مِنْ هَادٍ — مِنْ خَوْفٍ'],
+    ['الإدغام بغنة','عند حروف (ينمو) إذا كانت في كلمة أخرى.','مَن يَقُولُ — مِن وَالٍ'],
+    ['الإدغام بغير غنة','عند اللام والراء.','مِن رَّبِّهِمْ — هُدًى لِّلْمُتَّقِينَ'],
+    ['الإقلاب','تُقلب ميماً مخفاة مع الغنة عند الباء.','مِن بَعْدِ — سَمِيعٌ بَصِيرٌ'],
+    ['الإخفاء الحقيقي','بين الإظهار والإدغام مع الغنة عند بقية الحروف الخمسة عشر.','مِن قَبْلُ — أَنتُمْ']]],
+  ['الميم الساكنة','layers',[
+    ['الإخفاء الشفوي','عند الباء مع الغنة.','تَرْمِيهِم بِحِجَارَةٍ'],
+    ['الإدغام الشفوي','عند ميم مثلها مع الغنة.','لَهُم مَّا يَشَاءُونَ'],
+    ['الإظهار الشفوي','عند بقية الحروف، ويُعتنى به خاصة عند الواو والفاء.','هُمْ فِيهَا — عَلَيْهِمْ وَلَا']]],
+  ['الغنة والقلقلة','wave',[
+    ['النون والميم المشددتان','غنة بمقدار حركتين.','إِنَّ — ثُمَّ'],
+    ['القلقلة','اضطراب الصوت عند حروف (قطب جد) إذا سكنت، وتكون أقوى عند الوقف.','يَقْطَعُونَ — الْفَلَقِ — أَحَدٌ']]],
+  ['أحكام المدود','star',[
+    ['المد الطبيعي','حركتان، وحروفه: الألف والواو والياء.','قَالَ — يَقُولُ — قِيلَ'],
+    ['المد المتصل (الواجب)','الهمز بعد حرف المد في كلمة واحدة، ويمد 4 أو 5 حركات.','جَاءَ — السَّمَاءِ'],
+    ['المد المنفصل (الجائز)','الهمز في أول الكلمة التالية، ويمد 4 أو 5 حركات من طريق الشاطبية.','إِنَّا أَعْطَيْنَاكَ'],
+    ['المد العارض للسكون','عند الوقف، ويجوز 2 أو 4 أو 6 حركات.','الْعَالَمِينَ — نَسْتَعِينُ'],
+    ['مد اللين','واو أو ياء ساكنة بعد فتح، عند الوقف: 2 أو 4 أو 6.','خَوْفٍ — الْبَيْتِ'],
+    ['مد البدل','همز قبل حرف المد، ويمد حركتين.','آمَنُوا — إِيمَانًا'],
+    ['المد اللازم','سكون أصلي بعد حرف المد، ويمد 6 حركات.','الضَّالِّينَ — الْحَاقَّةُ']]],
+  ['اللام والتفخيم والترقيق','pen',[
+    ['اللام القمرية','تُظهر مع حروف (ابغ حجك وخف عقيمه).','الْقَمَرُ — الْكِتَابُ'],
+    ['اللام الشمسية','تُدغم في الحرف الذي بعدها.','الشَّمْسُ — النَّاسِ'],
+    ['حروف التفخيم','(خص ضغط قظ) تُفخم دائماً.','الصِّرَاطَ — خَالِدِينَ'],
+    ['لام لفظ الجلالة','تُفخم بعد الفتح والضم، وتُرقق بعد الكسر.','قَالَ اللَّهُ — بِسْمِ اللَّهِ'],
+    ['الراء','تُفخم غالباً إذا فُتحت أو ضُمت، وتُرقق إذا كُسرت، ولها تفاصيل حال سكونها.','رَبَّنَا — رِزْقًا']]],
+  ['علامات الوقف','compass',[
+    ['مـ','وقف لازم.',''],['لا','لا تقف.',''],['ج','وقف جائز.',''],
+    ['صلى','الوصل أولى.',''],['قلى','الوقف أولى.',''],['∴ ∴','تعانق الوقف: قف على أحد الموضعين لا عليهما معاً.','']]]
+];
+function renderTajweed(){
+  $('tjList').innerHTML = TAJWEED.map((c,i)=>`
+    <div class="dua-cat" id="tj${i}">
+      <div class="dua-header" role="button" tabindex="0" onclick="toggleTj(${i})" onkeydown="if(event.key==='Enter')toggleTj(${i})">
+        <div class="medal">${ic(c[1])}</div>
+        <div class="dua-title"><h3>${c[0]}</h3></div>
+        <div class="dua-arrow">${ic('chev')}</div>
+      </div>
+      <div class="dua-body"><div class="dua-body-inner"><div class="tj-body">
+        ${c[2].map(r=>`<div class="tj-rule"><h4>${r[0]}</h4><p>${r[1]}</p>${r[2]?`<div class="ex">${r[2]}</div>`:''}</div>`).join('')}
+      </div></div></div>
+    </div>`).join('');
+}
+function toggleTj(i){
+  const el = $('tj'+i), was = el.classList.contains('open');
+  document.querySelectorAll('#tjList .dua-cat.open').forEach(c=>c.classList.remove('open'));
+  if(!was) el.classList.add('open');
+}
+
+// تحميل أول كتاب عند فتح صفحة الأحاديث، وذرّات النور في الرئيسية
+document.addEventListener('DOMContentLoaded', ()=>{
+  $('heroDust').innerHTML = Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s"></i>`).join('');
+});
+
+// ====== الأنبياء والرسل (المذكورون في القرآن) ======
+// [الاسم, نبذة, رقم السورة, موضع الآيات]
+const PROPHETS = [
+ ['آدم','أبو البشر، خلقه الله من طين وعلّمه الأسماء كلها وأمر الملائكة بالسجود له. أكل من الشجرة ثم تاب فتاب الله عليه، وأهبطه إلى الأرض.',2,'30-37'],
+ ['إدريس','وصفه الله بأنه كان صدّيقاً نبياً، ورفعه مكاناً علياً.',19,'56-57'],
+ ['نوح','دعا قومه إلى التوحيد ألف سنة إلا خمسين عاماً، فلم يؤمن معه إلا قليل. صنع السفينة بأمر الله، فنجا ومن آمن، وأغرق الطوفان المكذبين.',11,'25-48'],
+ ['هود','أُرسل إلى قوم عاد، فدعاهم إلى عبادة الله وترك الاستكبار، فكذبوه فأهلكهم الله بريح عاتية ونجاه والمؤمنين.',11,'50-60'],
+ ['صالح','أُرسل إلى ثمود، وكانت الناقة آية لهم، فعقروها فأخذتهم الصيحة، ونجا صالح ومن آمن معه.',11,'61-68'],
+ ['إبراهيم','خليل الرحمن. حطّم الأصنام وحاجّ قومه، فألقوه في النار فكانت برداً وسلاماً. ورفع مع ابنه إسماعيل قواعد البيت.',21,'51-70'],
+ ['لوط','دعا قومه إلى ترك الفواحش فأبوا، فنجاه الله وأهله إلا امرأته، وأنزل العذاب بقومه.',11,'77-83'],
+ ['إسماعيل','ابن إبراهيم، صبر على أمر الله حين رأى أبوه أنه يذبحه، ففداه الله بذبح عظيم. وكان صادق الوعد.',37,'101-107'],
+ ['إسحاق','ابن إبراهيم، بشّر الله به أباه نبياً من الصالحين وبارك عليه.',37,'112-113'],
+ ['يعقوب','ابن إسحاق، ويسمى إسرائيل. فقد ابنه يوسف فصبر صبراً جميلاً ولم ييأس من روح الله حتى ردّه الله إليه.',12,'83-87'],
+ ['يوسف','رأى في صغره رؤيا، فحسده إخوته وألقوه في الجب. صبر على الرق والسجن، ثم مكّنه الله في مصر فعفا عن إخوته.',12,'4-101'],
+ ['أيوب','ابتلي بالمرض والضر فصبر ودعا ربه، فكشف ما به من ضر وآتاه أهله ومثلهم معهم.',21,'83-84'],
+ ['شعيب','أُرسل إلى مدين، فدعاهم إلى التوحيد وإيفاء الكيل والميزان وترك الإفساد.',11,'84-95'],
+ ['موسى','كليم الله. أرسله إلى فرعون بالآيات، ونجّى بني إسرائيل بشق البحر، وأنزل عليه التوراة.',20,'9-98'],
+ ['هارون','أخو موسى، جعله الله نبياً ووزيراً له يشد أزره في الدعوة.',20,'29-36'],
+ ['ذو الكفل','ذكره الله مع الصابرين وأدخله في رحمته، وعدّه من الأخيار.',21,'85-86'],
+ ['داود','آتاه الله الملك والحكمة والزبور، وألان له الحديد، وكانت الجبال والطير تسبّح معه.',34,'10-11'],
+ ['سليمان','ورث داود، وعلّمه الله منطق الطير، وسخّر له الريح والجن، فكان شاكراً لنعم ربه.',27,'15-44'],
+ ['إلياس','دعا قومه إلى ترك عبادة «بعل» وعبادة الله أحسن الخالقين.',37,'123-132'],
+ ['اليسع','ذكره الله مع الأخيار وممن فضّلهم على العالمين.',38,'48'],
+ ['يونس','خرج مغاضباً من قومه فالتقمه الحوت، فسبّح ربه في الظلمات فنجاه، وآمن قومه فمتّعهم الله.',37,'139-148'],
+ ['زكريا','كفل مريم، ودعا ربه على كِبَر أن يهبه ولداً صالحاً فاستجاب له.',19,'2-11'],
+ ['يحيى','ابن زكريا، آتاه الله الحكم صبياً، وكان تقياً بارّاً بوالديه.',19,'12-15'],
+ ['عيسى','ابن مريم، خلقه الله بلا أب وتكلم في المهد، وأيده بالمعجزات بإذنه وأنزل عليه الإنجيل، ورفعه إليه.',19,'16-36'],
+ ['محمد','خاتم النبيين، أرسله الله رحمة للعالمين وأنزل عليه القرآن. ولد بمكة وبعث في الأربعين من عمره، وهاجر إلى المدينة وتوفي بها. صلى الله عليه وسلم.',33,'40']
+];
+function renderProphets(){
+  const q = norm($('prSearch').value);
+  const list = PROPHETS.map((p,i)=>[p,i]).filter(([p])=>!q || norm(p[0]).includes(q));
+  $('prList').innerHTML = list.map(([p,i])=>`
+    <article class="hd-card">
+      <div class="hd-head"><h3 class="st-title"><span class="surah-num">${i+1}</span>${p[0]} ${p[0]==='محمد'?'ﷺ':'عليه السلام'}</h3></div>
+      <p class="st-text">${p[1]}</p>
+      <div class="st-foot"><small>سورة ${surahName(p[2])}: ${p[3]}</small><button class="btn-read" onclick="readSurah(${p[2]})">${ic('book')}اقرأ السورة</button></div>
+    </article>`).join('') || '<div class="status">لا توجد نتائج مطابقة.</div>';
+}
+
+// ====== قصص الأطفال ======
+// [العنوان, القصة, العبرة, المصدر, السؤال, الجواب]
+const KIDS = [
+ ['سفينة نوح','دعا نبي الله نوح قومه زمناً طويلاً ليعبدوا الله وحده، فلم يؤمن إلا القليل. أمره الله أن يصنع سفينة كبيرة، فكانوا يسخرون منه. ولما جاء الطوفان ركب المؤمنون، وحمل معه من كل زوجين اثنين، فنجّاهم الله.','نصبر على فعل الخير ولو سخر منا الناس.','القرآن: سورة هود','ماذا صنع نوح عليه السلام بأمر الله؟','صنع سفينة.'],
+ ['إبراهيم والنار','رأى إبراهيم قومه يعبدون أصناماً لا تسمع ولا تنفع، فبيّن لهم خطأهم. غضبوا وأشعلوا ناراً عظيمة وألقوه فيها، فقال الله للنار: كوني برداً وسلاماً على إبراهيم. فخرج سالماً.','من توكل على الله حفظه.','القرآن: سورة الأنبياء 51-70','ماذا صارت النار على إبراهيم؟','برداً وسلاماً.'],
+ ['موسى الرضيع','خافت أم موسى على رضيعها من فرعون، فأوحى الله إليها أن تلقيه في اليم ولا تخاف. التقطه آل فرعون، ورفض كل المرضعات، حتى دلتهم أخته على أمه، فعاد إلى حضنها.','وعد الله حق.','القرآن: سورة القصص 7-13','من دلّ آل فرعون على أم موسى؟','أخته.'],
+ ['يونس والحوت','ترك يونس قومه وهو غاضب، وركب سفينة، ثم وقع في البحر فالتقمه حوت كبير. فدعا في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين. فنجاه الله.','نلجأ إلى الله بالدعاء عند الشدة.','القرآن: سورة الأنبياء 87-88، والصافات 139-148','أين كان يونس حين دعا ربه؟','في بطن الحوت.'],
+ ['سليمان والنملة','مرّ سليمان وجنوده على وادي النمل، فقالت نملة: يا أيها النمل ادخلوا مساكنكم حتى لا يحطمنكم سليمان وجنوده وهم لا يشعرون. فتبسم سليمان من قولها، وشكر الله على نعمته.','نهتم بغيرنا ونشكر الله.','القرآن: سورة النمل 18-19','ماذا فعل سليمان حين سمع النملة؟','تبسم وشكر ربه.'],
+ ['أصحاب الكهف','فتية آمنوا بربهم بين قوم لا يعبدونه، فلجؤوا إلى كهف ومعهم كلبهم. أنامهم الله ثلاثمئة سنين وازدادوا تسعاً، ثم أيقظهم ليكونوا آية على قدرته.','الله يحفظ من ثبت على الإيمان.','القرآن: سورة الكهف 9-26','أين اختبأ الفتية؟','في الكهف.'],
+ ['أصحاب الفيل','جاء جيش ومعه فيل يريد هدم الكعبة، فأرسل الله عليهم طيراً أبابيل ترميهم بحجارة من سجيل، فجعلهم كعصف مأكول.','الله قادر على كل شيء ويحمي بيته.','القرآن: سورة الفيل','ماذا أرسل الله على أصحاب الفيل؟','طيراً أبابيل.'],
+ ['الرجل والكلب العطشان','اشتد العطش برجل، فنزل بئراً وشرب. ثم خرج فرأى كلباً يلهث من العطش، فنزل وملأ خفه ماءً وسقاه، فشكر الله له وغفر له.','الرحمة بالحيوان عبادة.','رواه البخاري ومسلم','بماذا حمل الرجل الماء؟','بخفه (حذائه).'],
+ ['أصحاب الغار','دخل ثلاثة رجال غاراً فسدّت صخرة بابه. فدعا كل واحد الله بعمل صالح أخلص فيه: برّ الوالدين، والعفة، وحفظ أجرة العامل. فانفرجت الصخرة وخرجوا.','العمل الصالح الخالص سبب للنجاة.','رواه البخاري ومسلم','كم كان عدد الرجال في الغار؟','ثلاثة.'],
+ ['الأبرص والأقرع والأعمى','ابتلى الله ثلاثة، فشفاهم وأعطاهم مالاً كثيراً. ثم جاءهم ملك في صورة فقير يختبرهم، فبخل الأبرص والأقرع وأنكرا النعمة، أما الأعمى فشكر وأعطى، فرضي الله عنه.','شكر النعمة يحفظها، والبخل خسارة.','رواه البخاري ومسلم','من الذي شكر نعمة الله؟','الأعمى.'],
+ ['آدم عليه السلام','خلق الله آدم من تراب، وعلّمه أسماء الأشياء، وأمر الملائكة بالسجود له سجود تكريم، فسجدوا إلا إبليس تكبّر وعصى. وأسكن الله آدم وزوجه الجنة، ثم تاب آدم إلى ربه فتاب عليه.','نتواضع ونطيع الله، وإذا أخطأنا نتوب إليه.','القرآن: سورة البقرة 30-37، والأعراف 11-27','ماذا فعل آدم عندما أخطأ؟','تاب إلى الله.'],
+ ['ابنا آدم','قرّب ابنا آدم قرباناً إلى الله، فتقبّل الله من أحدهما ولم يتقبّل من الآخر. فحسده أخوه واعتدى عليه، فذكّرنا القرآن بخطر الحسد والظلم.','لا نحسد الآخرين ولا نؤذي أحداً.','القرآن: سورة المائدة 27-31','ما الخلق السيئ الذي وقع فيه أحد الأخوين؟','الحسد والاعتداء.'],
+ ['يوسف والرؤيا','رأى يوسف عليه السلام في صغره رؤيا عجيبة، فأخبر أباه يعقوب بها، فنصحه ألا يقصها على إخوته. وكان الله يعدّ يوسف لأمر عظيم.','نحفظ النعمة، ونثق بتدبير الله.','القرآن: سورة يوسف 4-6','لمن أخبر يوسف رؤياه؟','لأبيه يعقوب.'],
+ ['يوسف في البئر','حسد إخوة يوسف أخاهم، فأخذوه وألقوه في بئر، ثم عادوا إلى أبيهم بقميص عليه دم كذب. لكن الله حفظ يوسف، ومرت قافلة فوجدته وأخرجته.','لا نظلم، والله لا يترك عباده الصالحين.','القرآن: سورة يوسف 8-19','من أخرج يوسف من البئر؟','أناس من قافلة.'],
+ ['يوسف والعفو','بعد سنوات طويلة، صار يوسف صاحب مكانة في مصر، وجاء إخوته إليه محتاجين. فلما عرفوه، لم ينتقم منهم، بل عفا عنهم وأحسن إليهم.','العفو عند القدرة خلق عظيم.','القرآن: سورة يوسف 兄90-92'.replace('兄',''), 'ماذا فعل يوسف بإخوته؟','عفا عنهم.'],
+ ['يعقوب والصبر الجميل','فقد يعقوب ابنه يوسف، فحزن واشتاق إليه، لكنه لم ييأس من رحمة الله، وقال إنه يشكو بثه وحزنه إلى الله. ثم جمع الله شمله بأبنائه.','نصبر ونحسن الظن بالله في الشدائد.','القرآن: سورة يوسف 83-87، 93-100','إلى من كان يعقوب يشكو حزنه؟','إلى الله.'],
+ ['موسى والبحر','خرج موسى ببني إسرائيل، فلحق بهم فرعون وجنوده. وعندما وصلوا إلى البحر، أمر الله موسى أن يضربه بعصاه، فانفلق البحر طريقاً يابساً، ونجا المؤمنون.','نثق بالله ونلجأ إليه وقت الخوف.','القرآن: سورة الشعراء 60-68','بماذا ضرب موسى البحر؟','بعصاه.'],
+ ['موسى والعبد الصالح','سافر موسى ليتعلم من عبد صالح علّمه الله، وشاهد معه أموراً لم يفهم حكمتها في البداية. وفي النهاية شرح له العبد أسباب ما فعل، فتعلم موسى أن علم الله واسع.','نتواضع في طلب العلم ولا نتسرع في الحكم.','القرآن: سورة الكهف 60-82','ماذا تعلم موسى من رحلته؟','أن علم الله واسع وأن نتأنى في الحكم.'],
+ ['لقمان ينصح ابنه','كان لقمان يوصي ابنه بعبادة الله وحده، وبر الوالدين، وإقامة الصلاة، وفعل الخير، والابتعاد عن الكبر وسوء الخلق.','نسمع النصيحة الطيبة ونحسن أخلاقنا.','القرآن: سورة لقمان 13-19','بماذا بدأ لقمان وصاياه؟','بالنهي عن الشرك بالله.'],
+ ['النملة وسليمان','سمع سليمان عليه السلام نملة تحذر بقية النمل من جيشه حتى لا يؤذيهم دون قصد. فتبسم من قولها وشكر الله على نعمه.','نرحم المخلوقات ونشكر الله.','القرآن: سورة النمل 18-19','ماذا طلبت النملة من بقية النمل؟','أن يدخلوا مساكنهم حتى لا يؤذيهم الجيش.'],
+ ['الهدهد وملكة سبأ','لاحظ سليمان غياب الهدهد، فلما عاد أخبره عن قوم في سبأ تحكمهم ملكة ويسجدون للشمس. فأرسل سليمان رسالة يدعوهم فيها إلى عبادة الله.','نستخدم ما نعرفه في الخير ونبحث عن الحق.','القرآن: سورة النمل 20-44','إلى أي قوم ذهب الهدهد؟','إلى قوم سبأ.'],
+ ['داود عليه السلام','آتَى الله داود الملك والحكمة، وعلّمه ما يشاء، وكان عادلاً يحكم بين الناس بالحق، ويذكر الله كثيراً.','نحكم بالعدل ونشكر الله على نعمه.','القرآن: سورة ص 17-26، وسورة سبأ 10-11','بماذا كان داود يحكم بين الناس؟','بالحق والعدل.'],
+ ['مريم والرزق','كانت مريم عليها السلام عابدة مطيعة لله، وكان زكريا يجد عندها رزقاً. فسألها عن مصدره، فقالت إنه من عند الله، فازداد يقيناً بقدرة الله.','نثق بأن الرزق من الله ونشكره.','القرآن: سورة آل عمران 37','من أين كان رزق مريم؟','من عند الله.'],
+ ['زكريا والدعاء','دعا زكريا ربه أن يرزقه ولداً صالحاً، مع كبر سنه، فاستجاب الله دعاءه وبشّره بيحيى.','لا نيأس من الدعاء، فالله قادر على كل شيء.','القرآن: سورة آل عمران 38-41، ومريم 2-15','بماذا بشّر الله زكريا؟','بيحيى عليه السلام.'],
+ ['عيسى في المهد','حملت مريم بعيسى عليه السلام بأمر الله، فلما عادت إلى قومها أشارت إليه، فأنطقه الله وهو طفل، فقال إنه عبد الله وآتاه الكتاب وجعله نبياً.','الله قادر على كل شيء، ونؤمن بآياته.','القرآن: سورة مريم 27-33','من الذي أنطق عيسى وهو رضيع؟','الله سبحانه وتعالى.'],
+ ['ذو القرنين','سافر ذو القرنين في الأرض، وكان عادلاً يساعد الناس. وطلب منه قوم أن يحميهم من يأجوج ومأجوج، فساعدهم في بناء سد قوي، ونسب الفضل إلى الله.','نستعمل القوة والعلم لمساعدة الناس، ونشكر الله.','القرآن: سورة الكهف 83-98','لماذا بنى ذو القرنين السد؟','ليحمي القوم من أذى يأجوج ومأجوج.'],
+ ['أصحاب الجنة','كان لرجل بستان جميل، وكان يعطي الفقراء من ثماره. وبعد موته أراد أبناؤه منع المساكين من نصيبهم، فعوقبوا على بخلهم، ثم ندموا.','نشارك المحتاجين ولا نبخل بما رزقنا الله.','القرآن: سورة القلم 17-33','ماذا أراد الأبناء أن يفعلوا بالفقراء؟','أن يمنعوهم من ثمار البستان.'],
+ ['قارون والكنز','أعطى الله قارون مالاً كثيراً، لكنه تكبر ونسب الفضل إلى نفسه ولم يشكر الله، فخسف الله به وبداره الأرض.','لا نتكبر بالمال، ونشكر الله على النعم.','القرآن: سورة القصص 76-82','هل شكر قارون الله على ماله؟','لا، بل تكبر وبطر.'],
+ ['أصحاب الأخدود','كان هناك ملك ظالم يعذب المؤمنين ليتركو إيمانهم، فثبتوا على الحق ولم يتركوا إيمانهم. وذكر القرآن قصتهم ليبين عاقبة الظلم وثبات المؤمنين.','نتمسك بالحق ولا نرضى بالظلم.','القرآن: سورة البروج 4-10','هل ترك المؤمنون إيمانهم بسبب التعذيب؟','لا، ثبتوا على إيمانهم.'],
+ ['الفتى والملك','كان فتى يتعلم من رجل صالح، فآمن بالله ودعا الناس إلى الحق. حاول ملك ظالم أن يفتنه عن دينه، لكن الفتى ثبت، وأظهر الله آية عظيمة على يد الفتى.','الشجاعة والثبات على الحق، وعدم اتباع الظالم.','صحيح مسلم: حديث الغلام والملك','ماذا تعلم الفتى من الرجل الصالح؟','الإيمان بالله والثبات على الحق.'],
+ ['الرجل الذي أزال الأذى من الطريق','رأى رجل غصن شوك في طريق الناس، فأزاله حتى لا يؤذي المارة، فشكر الله له وغفر له.','نزيل الأذى عن الطريق ونحافظ على سلامة الناس.','رواه مسلم','ماذا فعل الرجل بالغصن؟','أزاله من الطريق.'],
+ ['المرأة والقطة','حبست امرأة قطة، فلم تطعمها ولم تتركها تبحث عن طعامها، فاستحقت العقوبة. وفي ذلك تذكير برحمة الحيوانات والإحسان إليها.','نرحم الحيوانات ونطعمها ولا نؤذيها.','رواه البخاري ومسلم','لماذا عوقبت المرأة؟','لأنها حبست القطة ولم تطعمها.'],
+ ['الطفل والأمانة','وجد طفل محفظة في ساحة المدرسة، فلم يأخذ ما فيها لنفسه، بل سلّمها إلى المعلم ليعيدها إلى صاحبها.','نحافظ على الأمانة ونرد الحقوق لأصحابها.','قصة تربوية تمثيلية','ماذا فعل الطفل بالمحفظة؟','سلّمها إلى المعلم.'],
+ ['الصديق الذي شارك طعامه','أحضر طفل طعاماً كثيراً، ولاحظ أن صديقه نسي وجبته، فقاسمه طعامه حتى يأكلا معاً.','المشاركة والكرم يجعلان الصداقة أجمل.','قصة تربوية تمثيلية','ماذا فعل الطفل مع صديقه؟','شاركه طعامه.'],
+ ['الصدق ينقذ صاحبه','كسر طفل مزهرية في البيت بالخطأ، فخاف في البداية، ثم أخبر والديه بالحقيقة واعتذر. ساعداه على تنظيف المكان وتعلّم أن الصدق أفضل من الكذب.','نقول الصدق حتى عندما نخطئ.','قصة تربوية تمثيلية','ماذا فعل الطفل بعد كسر المزهرية؟','اعترف بالحقيقة واعتذر.'],
+ ['الشجرة الصغيرة','زرع أطفال شجرة صغيرة قرب بيتهم، وسقوها واعتنوا بها كل يوم. وبعد مدة كبرت وأصبحت ظلاً جميلاً يستفيد منه الجميع.','نعتني بالطبيعة ونصبر حتى نرى ثمار العمل.','قصة تربوية تمثيلية','كيف اعتنى الأطفال بالشجرة؟','سقوها واهتموا بها.'],
+ ['الجار الصغير','لاحظ طفل أن جاره المسن يحمل أكياساً ثقيلة، فعرض عليه المساعدة وحمل معه بعض الأكياس إلى البيت.','نحسن إلى الجيران ونساعد من يحتاج.','قصة تربوية تمثيلية','كيف ساعد الطفل جاره؟','حمل معه الأكياس.'],
+ ['الاعتذار الجميل','اختلف طفلان أثناء اللعب، فرفع أحدهما صوته على الآخر. وبعد أن هدأ، اعتذر له واتفقا على اللعب بلطف واحترام.','نعتذر إذا أخطأنا ونحل الخلاف بهدوء.','قصة تربوية تمثيلية','ماذا فعل الطفل بعد أن هدأ؟','اعتذر لصديقه.'],
+ ['النظافة من الإيمان','انتهى الأطفال من نزهتهم، فجمعوا بقايا الطعام والأوراق ووضعوها في سلة المهملات، وتركوا المكان نظيفاً.','نحافظ على نظافة المكان الذي نعيش فيه.','قصة تربوية تمثيلية','أين وضع الأطفال النفايات؟','في سلة المهملات.'],
+ ['إبراهيم والطيور الأربعة','سأل إبراهيم عليه السلام ربه أن يريه كيف يحيي الموتى ليطمئن قلبه. فأمره الله أن يأخذ أربعة من الطير، ثم يجعل على كل جبل جزءاً منهن، ثم يدعوهن، فجاءته الطيور بإذن الله.','قدرة الله عظيمة، ونسأله العلم والطمأنينة.','معجزة قرآنية: سورة البقرة 260','ماذا أراد إبراهيم أن يطمئن قلبه بشأنه؟','كيف يحيي الله الموتى.'],
+ ['ناقة صالح عليه السلام','أرسل الله صالحاً إلى قوم ثمود، وجعل لهم الناقة آية وعلامة، وأمرهم ألا يمسوها بسوء وأن يتركوها تأكل في أرض الله. لكنهم اعتدوا عليها فعاقبهم الله.','نحترم آيات الله ولا نظلم المخلوقات.','آية قرآنية: سورة الأعراف 73-77، وهود 64-68','ما الآية التي أرسلها الله إلى قوم صالح؟','الناقة.'],
+ ['عيسى وشفاء المرضى','أيد الله نبيه عيسى عليه السلام بآيات عظيمة؛ فكان يبرئ الأكمه والأبرص ويحيي الموتى بإذن الله، ليعرف الناس قدرة الله ويؤمنوا به.','كل قدرة وشفاء من عند الله، ونشكره على نعمه.','معجزة قرآنية: سورة آل عمران 49، والمائدة 110','بإذن من كان عيسى يشفي المرضى؟','بإذن الله.'],
+ ['موسى والعصا','أمر الله موسى عليه السلام أن يلقي عصاه، فتحولت بإذن الله إلى حيّة تسعى، وكانت آية لقومه على صدق رسالته.','الله قادر على كل شيء، ونثق برسله.','معجزة قرآنية: سورة طه 17-21، والأعراف 107','إلى ماذا تحولت عصا موسى؟','إلى حيّة تسعى.'],
+ ['يد موسى البيضاء','أخرج موسى عليه السلام يده من جيبه، فإذا هي بيضاء مضيئة من غير مرض، وكانت آية أخرى أيده الله بها أمام فرعون وقومه.','آيات الله تدل على قدرته وحكمته.','معجزة قرآنية: سورة طه 22، والأعراف 108','كيف ظهرت يد موسى؟','بيضاء مضيئة من غير مرض.'],
+ ['الإسراء بالنبي محمد ﷺ','أسرى الله بنبيه محمد ﷺ ليلاً من المسجد الحرام إلى المسجد الأقصى، وأراه من آياته العظيمة. وكانت رحلة مباركة تدل على قدرة الله.','نحب النبي ﷺ ونؤمن بما أخبرنا الله به.','معجزة قرآنية: سورة الإسراء 1','من الذي أسرى بالنبي ﷺ؟','الله سبحانه وتعالى.'],
+ ['انشقاق القمر','أرى الله أهل مكة آية عظيمة حين انشق القمر، فكانت من معجزات النبي محمد ﷺ، ومع ذلك كذّب بعض الناس واستمروا في الإعراض.','نؤمن بآيات الله ونتبع الحق.','معجزة قرآنية: سورة القمر 1-2، وأحاديث صحيحة','ما الآية التي ذكرتها سورة القمر؟','انشقاق القمر.'],
+ ['الماء بين أصابع النبي ﷺ','في إحدى رحلات الصحابة قلّ الماء، فدعا النبي ﷺ، فجعل الله الماء ينبع بين أصابعه، فشرب الصحابة وتوضؤوا.','نشكر الله على نعمه ونقتدي بالنبي ﷺ.','معجزة نبوية: صحيح البخاري، كتاب المناقب','ماذا فعل الصحابة بالماء؟','شربوا وتوضؤوا.'],
+ ['بركة الطعام القليل','كان الطعام قليلاً في بعض المواقف، فدعا النبي ﷺ بالبركة، فأكل منه عدد كبير من الصحابة حتى شبعوا بإذن الله.','البركة من الله، ونشارك الطعام ونحمده.','معجزة نبوية: أحاديث صحيحة في البخاري ومسلم','من الذي يهب البركة؟','الله سبحانه وتعالى.'],
+ ['جذع النخلة يحنّ إلى النبي ﷺ','كان النبي ﷺ يخطب مستنداً إلى جذع نخلة، فلما صُنع له منبر وابتعد عن الجذع، سمع الصحابة له حنيناً، فنزل النبي ﷺ فمسحه فسكن.','نحب رسول الله ﷺ ونتعلم من رحمته.','معجزة نبوية: صحيح البخاري، كتاب المناقب','لماذا حنّ جذع النخلة؟','لابتعاد النبي ﷺ عنه بعد أن كان يخطب عنده.'],
+ ['داود والحديد اللين','أنعم الله على داود عليه السلام بأن جعل الحديد ليناً في يديه، فكان يصنع منه الدروع، وعلّمه الله عملاً نافعاً يحمي الناس.','نستخدم مواهبنا فيما ينفع الناس ونشكر الله.','آية قرآنية: سورة سبأ 10-11، والأنبياء 80','ماذا كان يصنع داود من الحديد؟','الدروع.'],
+ ['سليمان والريح','سخّر الله لسليمان عليه السلام الريح تجري بأمره، فكانت تحملُه إلى حيث أراد الله، وكانت نعمة عظيمة آتاه الله إياها.','نشكر الله على نعمه ولا نتكبر بها.','آية قرآنية: سورة الأنبياء 81، وص 36','ماذا سخّر الله لسليمان؟','الريح.'],
+ ['أيوب والصبر والشفاء','ابتلى الله نبيه أيوب عليه السلام بمرض وضر، فصبر ودعا ربه بأدب وتواضع، فاستجاب الله له وكشف ما به من ضر.','نصبر عند المرض ونكثر من الدعاء.','قصة قرآنية: سورة الأنبياء 83-84، وص 41-44','ماذا فعل أيوب عندما اشتد به البلاء؟','دعا ربه وصبر.'],
+ ['زكريا وبشارة يحيى','دعا زكريا عليه السلام ربه أن يرزقه ولداً صالحاً، مع كبر سنه، فاستجاب الله له وبشّره بيحيى عليه السلام.','لا نيأس من رحمة الله ونحسن الدعاء.','آية وبشارة قرآنية: سورة آل عمران 38-41، ومريم 2-11','بماذا بشّر الله زكريا؟','بيحيى عليه السلام.'],
+ ['مريم والنخلة','حين اشتد التعب بمريم عليها السلام عند ولادة عيسى، أمرها الله أن تهز جذع النخلة، فتساقط عليها رطباً جنياً، وأرشدها إلى الطعام والراحة.','نأخذ بالأسباب ونتوكل على الله.','قصة قرآنية: سورة مريم 22-26','ماذا تساقط على مريم من النخلة؟','رطباً جنياً.']
+];
+function renderKids(){
+  $('kidsList').innerHTML = KIDS.map((k,i)=>`
+    <article class="kid-card k${i%4}">
+      <h3>${ic('star')} ${k[0]}</h3>
+      <p class="st-text">${k[1]}</p>
+      <div class="kid-lesson"><b>العبرة:</b> ${k[2]}</div>
+      <details><summary>سؤال: ${k[4]}</summary><p>الجواب: ${k[5]}</p></details>
+      <small>${k[3]}</small>
+    </article>`).join('');
 }
 
 // ====== Theme ======
@@ -1670,6 +2286,11 @@ function closeMobileNav(){ $('mobileNav').classList.remove('open'); $('overlay')
 buildTicker();
 renderSurahs();
 renderDuas();
+initHadith();
+initSebha();
+renderTajweed();
+renderProphets();
+renderKids();
 renderColors();
 composeReciters(apiReciters);
 refreshAll();
