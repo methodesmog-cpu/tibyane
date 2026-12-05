@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "تبيان — القرآن الكريم",
+  "short_name": "تبيان",
+  "description": "المصحف بروايتي حفص وورش، تلاوات أشهر القراء، الأذكار والسبحة — يعمل بدون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f3f7f4",
+  "theme_color": "#0d4f45",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "السور", "short_name": "السور", "url": "./index.html?source=pwa#quran", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+    {"name": "القراء", "short_name": "القراء", "url": "./index.html?source=pwa#reciters", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+    {"name": "الأذكار", "short_name": "الأذكار", "url": "./index.html?source=pwa#azkar", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+    {"name": "السبحة", "short_name": "السبحة", "url": "./index.html?source=pwa#tasbih", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
